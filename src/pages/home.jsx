@@ -30,6 +30,7 @@ function Home() {
     full_name_en: "",
     position: "",
     tel: "",
+    tel2: "",
     email: "",
   });
 
@@ -70,6 +71,7 @@ function Home() {
         full_name_en: "",
         position: "",
         tel: "",
+        tel2: "",
         email: "",
       });
       setOriginalData(null);
@@ -80,7 +82,7 @@ function Home() {
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    if (name === "tel") {
+    if (name === "tel" || name === "tel2") {
       const onlyNums = value.replace(/[^\d]/g, "");
 
       if (onlyNums.length <= 10) {
@@ -158,6 +160,7 @@ function Home() {
           full_name_en: "",
           position: "",
           tel: "",
+          tel2: "",
           email: "",
         });
       }
@@ -169,12 +172,15 @@ function Home() {
 
   const isLoadingCard = !!id && isLoading && !location.state?.cardData;
 
-  const isFormComplete = Object.values(formData).every(
-    (value) => value.trim() !== ""
+  const isFormComplete = Object.entries(formData).every(
+    ([key, value]) => key === "tel2" || value.trim() !== ""
   );
 
   const formErrors = {
     tel: formData.tel && formData.tel.replace(/\D/g, "").length !== 10
+      ? "Phone number must be 10 digits"
+      : null,
+    tel2: formData.tel2 && formData.tel2.replace(/\D/g, "").length !== 10
       ? "Phone number must be 10 digits"
       : null,
     email: formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
@@ -182,7 +188,7 @@ function Home() {
       : null,
   };
 
-  const isFormValid = !formErrors.tel && !formErrors.email;
+  const isFormValid = !formErrors.tel && !formErrors.tel2 && !formErrors.email;
 
   const hasChanges = originalData
     ? JSON.stringify(formData) !== JSON.stringify(originalData)
@@ -255,6 +261,20 @@ function Home() {
             />
             {formErrors.tel && <span className="field-error">{formErrors.tel}</span>}
           </label>
+          <label className="field">
+            <span>Tel. 2 (Optional)</span>
+            <input
+              type="tel"
+              name="tel2"
+              placeholder="xxx-xxx-xxxx"
+              value={formData.tel2 || ""}
+              onChange={handleChange}
+              className={formErrors.tel2 ? "input-error" : ""}
+            />
+            {formErrors.tel2 && <span className="field-error">{formErrors.tel2}</span>}
+          </label>
+        </div>
+        <div className="field-row">
           <label className="field">
             <span>Email</span>
             <input

@@ -7,6 +7,7 @@ const COMPANY_INFO = {
     address: "382 M.4 Baanklongsuan Phrasamutjeidee Samutprakan 10290 Thailand.",
     tel: "+66 2 461 6288-89",
     fax: "+66 2 461 6292",
+    showFax: false,
     gps: "https://goo.gl/maps/fVT5JCCGn1u",
   },
   branches: [
@@ -41,7 +42,10 @@ function Template({ data, enableGpsLink = true }) {
           <p className="name-th">{data?.full_name_th || "ชื่อ"}</p>
           <p className="name-en">{data?.full_name_en || "Name"}</p>
           <p className="Position">{data?.position || "Position"}</p>
-          <p>Mobile : {data?.tel || "000-000-0000"}</p>
+          <p>
+            Mobile : {data?.tel || "000-000-0000"}
+            {data?.tel2 && `, ${data.tel2}`}
+          </p>
           <p>E-mail : {data?.email || "example@email.com"}</p>
         </div>
         <img
@@ -63,11 +67,13 @@ function Template({ data, enableGpsLink = true }) {
               <span>:</span>
               <p>{COMPANY_INFO.headOffice.tel}</p>
             </div>
-            <div className="colon sm">
-              <p>Fax</p>
-              <span>:</span>
-              <p>{COMPANY_INFO.headOffice.fax}</p>
-            </div>
+            {COMPANY_INFO.headOffice.showFax && (
+              <div className="colon sm">
+                <p>Fax</p>
+                <span>:</span>
+                <p>{COMPANY_INFO.headOffice.fax}</p>
+              </div>
+            )}
             <div className="colon sm">
               <p>GPS</p>
               <span>:</span>
